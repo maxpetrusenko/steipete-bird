@@ -21,3 +21,5 @@ Node `>=22` is required.
 - license: MIT, preserved in `LICENSE`
 
 This mirror contains the published package contents, including `dist/`, `README.md`, `CHANGELOG.md`, `LICENSE`, and `package.json`.
+
+`package.json` is lightly trimmed from the npm tarball metadata so direct GitHub installs do not try to run missing source build tooling from the unpublished original repository.
