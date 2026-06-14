@@ -20,7 +20,8 @@ export function registerPostCommands(program, ctx) {
         .command('tweet')
         .description('Post a new tweet')
         .argument('<text>', 'Tweet text')
-        .action(async (text) => {
+        .option('--long', 'Send as a single long-form X post when the account supports it')
+        .action(async (text, commandOpts) => {
         const opts = program.opts();
         const timeoutMs = ctx.resolveTimeoutFromOptions(opts);
         const quoteDepth = ctx.resolveQuoteDepthFromOptions(opts);
@@ -45,7 +46,7 @@ export function registerPostCommands(program, ctx) {
         }
         const client = new TwitterClient({ cookies, timeoutMs, quoteDepth });
         const mediaIds = await uploadMediaOrExit(client, media, ctx);
-        const result = await client.tweet(text, mediaIds);
+        const result = await client.tweet(text, mediaIds, { long: commandOpts.long === true });
         if (result.success) {
             console.log(`${ctx.p('ok')}Tweet posted successfully!`);
             console.log(formatTweetUrlLine(result.tweetId, ctx.getOutput()));
@@ -60,7 +61,8 @@ export function registerPostCommands(program, ctx) {
         .description('Reply to an existing tweet')
         .argument('<tweet-id-or-url>', 'Tweet ID or URL to reply to')
         .argument('<text>', 'Reply text')
-        .action(async (tweetIdOrUrl, text) => {
+        .option('--long', 'Send as a single long-form X reply when the account supports it')
+        .action(async (tweetIdOrUrl, text, commandOpts) => {
         const opts = program.opts();
         const timeoutMs = ctx.resolveTimeoutFromOptions(opts);
         const quoteDepth = ctx.resolveQuoteDepthFromOptions(opts);
@@ -87,7 +89,7 @@ export function registerPostCommands(program, ctx) {
         console.error(`${ctx.p('info')}Replying to tweet: ${tweetId}`);
         const client = new TwitterClient({ cookies, timeoutMs, quoteDepth });
         const mediaIds = await uploadMediaOrExit(client, media, ctx);
-        const result = await client.reply(text, tweetId, mediaIds);
+        const result = await client.reply(text, tweetId, mediaIds, { long: commandOpts.long === true });
         if (result.success) {
             console.log(`${ctx.p('ok')}Reply posted successfully!`);
             console.log(formatTweetUrlLine(result.tweetId, ctx.getOutput()));

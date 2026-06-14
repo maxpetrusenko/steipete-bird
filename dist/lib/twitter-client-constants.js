@@ -12,6 +12,7 @@ export const SETTINGS_NAME_REGEX = /"name":"([^"\\]*(?:\\.[^"\\]*)*)"/;
 // scripts/update-query-ids.ts. The fallback values keep the client usable if
 // the file is missing or incomplete.
 export const FALLBACK_QUERY_IDS = {
+    CreateNoteTweet: 'dAlh5Gh9rR5pKk4HU4vW8g',
     CreateTweet: 'TAJw1rBsjAtdNgTdlo2oeg',
     CreateRetweet: 'ojPdsZsimiJrUGLR1sjUtA',
     DeleteRetweet: 'iQtK4dl5hBmXewYZuEOKVw',
